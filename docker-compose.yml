@@ -1,0 +1,29 @@
+name: challenge_1
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: my_db
+    ports:
+      - "5432:5432"
+
+  express_api:
+    build:
+      context: .
+    container_name: challenge_api
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: "postgresql://root:password@postgres:5432/my_db"
+    command: node server.js
+
+volumes:
+  node_modules:
